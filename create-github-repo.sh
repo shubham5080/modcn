@@ -8,6 +8,7 @@ REPO_NAME="${1:-modcn}"
 REMOTE_USER="${GITHUB_USER:-shubham5080}"
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 cd "$ROOT"
+export PATH="${HOME}/.local/bin:${PATH}"
 
 if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
   echo "Using GitHub CLI (gh)..."
