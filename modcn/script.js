@@ -272,12 +272,22 @@ function updateUI() {
         const passed = i < state.step;
         
         const item = document.createElement('div');
-        item.className = `step-item flex items-center gap-6 opacity-${active ? '100' : (passed ? '20' : '10')} ${active ? 'active' : ''}`;
+        item.className = `step-item flex items-center gap-6 ${active ? 'active' : ''} ${passed ? 'step-passed' : ''} ${!active && !passed ? 'step-pending' : ''}`;
+        const labelClass = active
+            ? 'text-white'
+            : passed
+                ? 'text-white/80'
+                : 'text-white/55';
+        const dotClass = active
+            ? 'border-orange-500/70 bg-orange-500/20 shadow-[0_0_12px_rgba(249,115,22,0.35)]'
+            : passed
+                ? 'border-white/35 bg-white/15'
+                : 'border-white/30 bg-white/[0.08]';
         item.innerHTML = `
-            <div class="step-dot w-5 h-5 rounded-full border border-white/10 bg-white/5 flex-shrink-0 relative z-10 flex items-center justify-center">
-                ${passed ? '<i data-lucide="check" class="w-2.5 h-2.5"></i>' : ''}
+            <div class="step-dot w-5 h-5 rounded-full border flex-shrink-0 relative z-10 flex items-center justify-center ${dotClass}">
+                ${passed ? '<i data-lucide="check" class="w-2.5 h-2.5 text-orange-400/90"></i>' : ''}
             </div>
-            <span class="font-mono text-[10px] tracking-widest uppercase">${s.title}</span>
+            <span class="font-mono text-[11px] md:text-xs tracking-widest uppercase ${labelClass}">${s.title}</span>
         `;
         flowSteps.appendChild(item);
     });
@@ -291,17 +301,17 @@ function updateUI() {
 
 function updateCacheTable() {
     if (state.cache.length === 0) {
-        cacheTable.innerHTML = '<p class="text-[11px] font-mono opacity-20 italic">Cache currently empty</p>';
+        cacheTable.innerHTML = '<p class="cache-empty text-sm md:text-base font-mono text-white/35 italic py-2">Cache currently empty</p>';
         return;
     }
     
     cacheTable.innerHTML = '';
     state.cache.forEach(entry => {
         const el = document.createElement('div');
-        el.className = 'table-row-new flex justify-between items-center py-2 border-b border-white/[0.02]';
+        el.className = 'table-row-new cache-row flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 sm:gap-4 py-3 border-b border-white/[0.06] last:border-0';
         el.innerHTML = `
-            <span class="font-mono text-[10px] text-orange-500/60">${entry.ip}</span>
-            <span class="font-mono text-[10px] opacity-40">${entry.mac}</span>
+            <span class="font-mono text-base md:text-lg text-orange-400/90 tracking-tight">${entry.ip}</span>
+            <span class="font-mono text-sm md:text-base text-white/55 tracking-wide">${entry.mac}</span>
         `;
         cacheTable.appendChild(el);
     });

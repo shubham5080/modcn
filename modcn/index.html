@@ -13,8 +13,8 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="bg-[#0f0f11] text-[#e2e2e4] selection:bg-orange-500/30">
-    <!-- Ensures Tailwind CDN generates opacity utilities used in script.js -->
-    <span class="hidden opacity-100 opacity-20 opacity-10" aria-hidden="true"></span>
+    <!-- Safelist: Tailwind CDN scans HTML only — classes used in script.js -->
+    <span class="hidden opacity-100 opacity-20 opacity-10 text-white text-white/80 text-white/55 border-orange-500/70 bg-orange-500/20 border-white/35 bg-white/15 border-white/30 bg-white/[0.08] text-orange-400/90 text-[11px] md:text-xs shadow-[0_0_12px_rgba(249,115,22,0.35)]" aria-hidden="true"></span>
 
     <!-- Minimal Header -->
     <header class="p-10 md:p-16 flex flex-col md:flex-row justify-between items-start md:items-end gap-8">
@@ -86,18 +86,21 @@
                 </div>
 
                 <!-- Sequence List -->
-                <div id="flow-steps" class="space-y-8 relative before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-px before:bg-white/5">
+                <div id="flow-steps" class="flow-steps space-y-8 relative before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-px before:bg-white/25">
                     <!-- Steps rendered here -->
                 </div>
 
                 <!-- Technical Cache Table -->
                 <div class="pt-12 border-t border-white/5">
-                    <div class="flex justify-between items-center mb-6">
-                        <h3 class="font-mono text-[10px] tracking-widest uppercase opacity-30">Local Cache (H1)</h3>
-                    </div>
-                    <div class="space-y-4" id="arp-table-rows">
-                        <!-- Table entries as clean list items -->
-                        <p class="text-[11px] font-mono opacity-20 italic">Cache currently empty</p>
+                    <div class="cache-panel w-full max-w-sm rounded-2xl border border-white/[0.08] bg-white/[0.03] p-5 md:p-6 backdrop-blur-sm">
+                        <h3 class="cache-panel-title font-mono text-xs md:text-sm tracking-[0.2em] uppercase text-white/50 mb-5">Local Cache (H1)</h3>
+                        <div class="cache-panel-columns hidden sm:flex sm:justify-between sm:items-baseline sm:gap-4 mb-3 pb-2 border-b border-white/10 font-mono text-[11px] md:text-xs uppercase tracking-widest text-white/35">
+                            <span class="shrink-0">IP address</span>
+                            <span class="shrink-0 text-right">MAC address</span>
+                        </div>
+                        <div class="space-y-1" id="arp-table-rows">
+                            <p class="cache-empty text-sm md:text-base font-mono text-white/35 italic py-2">Cache currently empty</p>
+                        </div>
                     </div>
                 </div>
             </div>
