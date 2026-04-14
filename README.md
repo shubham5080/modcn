@@ -8,6 +8,15 @@ The UI and learning flow are aligned with the Figma prototype:
 
 **[Interactive Educational Website (Figma)](https://www.figma.com/make/hMGL1kOP2378tbJ7KrbXsW/Interactive-Educational-Website?p=f&t=J8uWV61E97832WzR-0&fullscreen=1)**
 
+## Team
+
+| # | Name | Roll no. |
+|---|------|----------|
+| 1 | Somay | 2024BCS-072 |
+| 2 | YELETI GREESHMANTH RAJ KUMAR | 2024BCS-085 |
+| 3 | Yahya Khan | 2024BCS-084 |
+| 4 | Shubham Shinde | 2024BCS-065 |
+
 ## Features
 
 - **Dual protocols** — Switch between ARP and RARP from the header; labels and scenarios update per protocol.
